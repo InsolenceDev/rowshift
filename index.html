@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare two CSV files on your device. Match by a unique column, inspect changes and export a CSV or JSON report.">
+    <meta name="theme-color" content="#f6f8fc">
+    <link rel="icon" type="image/svg+xml" href="./mark.svg">
+    <title>Rowshift — Compare CSV files</title>
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap line">
+        <span class="brand"><img src="./mark.svg" width="34" height="34" alt="">Rowshift</span>
+        <div class="line">
+          <span class="private"><i data-icon="lock"></i> Files stay on your device</span>
+          <button id="explain"><i data-icon="help"></i>How it works</button>
+          <a class="source" href="https://github.com/InsolenceDev/rowshift" aria-label="View source on GitHub" title="View source on GitHub"><i data-icon="code"></i></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript to compare files on this device.</noscript>
+      <div class="line heading">
+        <h1>Compare CSV files</h1>
+        <button class="secondary" id="reset" aria-label="New comparison" title="New comparison"><i data-icon="plus"></i><span>New comparison</span></button>
+      </div>
+      <section aria-label="Choose files" class="inputs">
+        <div class="slots">
+          <button class="slot" id="before">
+            <span class="doc"><i data-icon="sheet"></i></span>
+            <span class="text"><span class="meta"><b>Before</b><span class="size"></span></span><strong></strong></span>
+            <span class="upload"><i data-icon="upload"></i></span>
+          </button>
+          <button id="swap" title="Swap files" aria-label="Swap files"><i data-icon="swap"></i></button>
+          <button class="slot" id="after">
+            <span class="doc"><i data-icon="sheet"></i></span>
+            <span class="text"><span class="meta"><b>After</b><span class="size"></span></span><strong></strong></span>
+            <span class="upload"><i data-icon="upload"></i></span>
+          </button>
+        </div>
+        <input type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden>
+        <div class="line settings">
+          <div class="line match">
+            <label for="key"><i data-icon="key"></i>Match rows by</label>
+            <div class="select"><select id="key" disabled><option>Choose files</option></select><i data-icon="down"></i></div>
+          </div>
+          <span id="sample"><span></span>Sample data</span>
+          <button id="restore"><i data-icon="restore"></i>Load sample</button>
+        </div>
+      </section>
+      <p class="notice" id="message" role="status">Loading the example…</p>
+      <section hidden id="results" aria-label="Comparison results">
+        <div class="line tools">
+          <div class="line caption"><h2 id="title"></h2><span id="same"></span></div>
+          <div class="line actions">
+            <label class="search"><i data-icon="search"></i><input type="search" placeholder="Search changes" aria-label="Search changes" id="query"></label>
+            <button id="export" class="primary" popovertarget="options"><i data-icon="download"></i>Export<i data-icon="down"></i></button>
+            <div popover id="options">
+              <button id="csv"><i data-icon="sheet"></i><span>Filtered rows · CSV<small>One line per field</small></span></button>
+              <button id="json"><i data-icon="json"></i><span>Full report · JSON<small>Includes column changes</small></span></button>
+            </div>
+          </div>
+        </div>
+        <div id="schema" hidden></div>
+        <div class="review">
+          <div class="line toolbar">
+            <div role="group" aria-label="Filter by change" id="filters">
+              <button data-kind="all">All<span></span></button>
+              <button data-kind="changed"><i data-icon="edit"></i>Changed<span></span></button>
+              <button data-kind="added"><i data-icon="plus"></i>Added<span></span></button>
+              <button data-kind="removed"><i data-icon="minus"></i>Removed<span></span></button>
+            </div>
+            <div class="breakdown" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <table>
+            <caption class="sr">Row changes. Select a row to view every field in its report.</caption>
+            <thead><tr><th>Change</th><th id="keyheading">Key</th><th>Field</th><th>Before</th><th>After</th><th><span class="sr">Details</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="empty" hidden></div>
+          <div class="line pages"><span id="range" role="status"></span><div class="line"><button class="secondary" id="prev" aria-label="Previous page"><i data-icon="left"></i></button><button class="secondary" id="next" aria-label="Next page"><i data-icon="right"></i></button></div></div>
+        </div>
+      </section>
+      <footer class="line">
+        <span>Based on <a href="https://github.com/simonw/csv-diff">csv-diff</a> by Simon Willison</span>
+        <a href="./NOTICE.txt">Licenses &amp; credits</a>
+      </footer>
+    </main>
+    <dialog id="help" aria-labelledby="about">
+      <form method="dialog"><h2 id="about">How it works</h2><button aria-label="Close"><i data-icon="close"></i></button></form>
+      <h3>Choose two snapshots</h3>
+      <p>Start a new comparison and drop or choose each file. Use UTF-8 text with a header row and commas, semicolons or tabs. Replacing a sample clears the other sample file.</p>
+      <h3>Match records</h3>
+      <p>Check the suggested key. It must be a shared column with unique, nonblank values in each file. Match by a stable ID so that an edited name stays on the same row.</p>
+      <h3>Review the differences</h3>
+      <p>Row order is ignored. Spaces, capitalization and leading zeros count. Added or removed columns appear above the table. Open a row to see all reported fields.</p>
+      <p>Search covers keys, item labels, reported columns and values. The CSV includes every matching change across pages. The JSON preserves the entire report.</p>
+      <p class="hint">Files stay in memory on this device. Starting over or closing the tab clears them. Large files must fit in your browser’s available memory.</p>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detailTitle">
+      <form method="dialog"><h2 id="detailTitle"></h2><button aria-label="Close"><i data-icon="close"></i></button></form>
+      <p id="detailInfo"></p>
+      <div id="fields"></div>
+    </dialog>
+  </body>
+</html>

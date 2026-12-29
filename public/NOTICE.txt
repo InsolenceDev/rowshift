@@ -1,0 +1,9 @@
+Rowshift
+Copyright 2026 Insolence
+
+Rowshift adapts the keyed comparison and test examples in csv-diff by Simon Willison.
+https://github.com/simonw/csv-diff/tree/26903b74eefcd65be761810f51b0e55c033bde66
+
+The JS port and its additional validation rules, worker, user interface and exports
+are developed independently here. Both projects use the Apache License 2.0.
+See LICENSE.txt. Third-party component licenses are in licenses/.
