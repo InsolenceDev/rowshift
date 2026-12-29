@@ -10,6 +10,7 @@
     "build": "vite build --base=./",
     "preview": "vite preview",
     "test": "node --test test/*.test.js",
+    "test:browser": "node scripts/browser.js",
     "bench": "node scripts/benchmark.js"
   },
   "dependencies": {
@@ -19,6 +20,8 @@
     "papaparse": "5.7.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright-core": "1.66.1",
     "vite": "8.4.6"
   }
 }

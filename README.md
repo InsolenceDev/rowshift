@@ -2,7 +2,7 @@
 
 Compare two CSV snapshots by a stable ID. See which rows arrived, which disappeared and exactly which fields changed. Files are parsed in a browser worker and stay on your device.
 
-**[Open Rowshift](https://insolencedev.github.io/rowshift/)** · [Comparison engine](src/engine.js) · [Tests](test)
+**[Open Rowshift](https://insolencedev.github.io/rowshift/)** · [Mobile preview](docs/mobile.png) · [Comparison engine](src/engine.js) · [Test runs](https://github.com/InsolenceDev/rowshift/actions/workflows/pages.yml)
 
 [![Rowshift comparing March and April inventory by SKU, with changes to stock and pricing highlighted side by side](docs/preview.png)](https://insolencedev.github.io/rowshift/)
 
@@ -30,7 +30,7 @@ Use UTF-8 files with a header and comma, tab or semicolon separators. Each file 
 Use Node.js 24 and npm.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm test
 npm run dev
 ```
@@ -38,6 +38,17 @@ npm run dev
 `npm run build` writes a static site with relative asset paths to `dist/`. Run `npm run preview` to serve that build.
 
 ## Reproduce the checks
+
+The [browser tests](scripts/browser.js) serve the production build, compare sample and generated files, check layouts from 320 to 1,360 pixels wide, run automated accessibility checks and read the downloaded CSV and JSON reports. GitHub Actions runs the unit and browser tests before publishing.
+
+The browser tests use Edge on Windows and Chrome elsewhere. Set `BROWSER_CHANNEL=chrome` to use Chrome on Windows.
+
+```sh
+npm run build
+npm run test:browser
+```
+
+Run `npm run test:browser -- --mobile-preview` to refresh the phone screenshot from the example inventory.
 
 `npm run bench` generates two 100,000-row, six-column snapshots and verifies 5,000 additions, 5,000 removals, 10,000 edits and 85,000 unchanged rows. One Windows x64 run with Node 24.12.0 on a Ryzen 5 5600X measured a median **1.10 s** for parsing, key selection and comparison, with a range of 0.65–2.15 s over seven runs after two warmups. This excludes file I/O, fixture generation, worker messages, review indexing and rendering.
 
